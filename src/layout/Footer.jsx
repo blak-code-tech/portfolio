@@ -1,65 +1,33 @@
-import { Github, Linkedin, Heart, Instagram } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react"
+import { useEffect, useState } from "react"
 
-const socialLinks = [
-    { icon: Github, href: "https://github.com/blak-code-tech/", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/daniel-otoo-bb6370160/", label: "LinkedIn" },
-    { icon: Instagram, href: "https://www.instagram.com/d_a_o_official/", label: "Instagram" },
-];
+export function Footer() {
+  const [showBackToTop, setShowBackToTop] = useState(false)
 
-const footerLinks = [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#experience", label: "Experience" },
-    { href: "#contact", label: "Contact" },
-];
+  useEffect(() => {
+    const header = document.getElementById("top")
+    if (!header) return
 
-export const Footer = () => {
-    const currentYear = new Date().getFullYear();
+    const observer = new IntersectionObserver(([entry]) => setShowBackToTop(!entry.isIntersecting))
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
-    return (
-        <footer className="py-12 border-t border-border">
-            <div className="container mx-auto px-6">
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                    {/* Logo & Copyright */}
-                    <div className="text-center md:text-left">
-                        <a href="#" className="text-xl font-bold tracking-tight">
-                            DO<span className="text-primary">.</span>
-                        </a>
-                        <p className="text-sm text-muted-foreground mt-2">
-                            © {currentYear} Daniel Otoo. All rights reserved.
-                        </p>
-                    </div>
-
-                    {/* Links */}
-                    <nav className="flex flex-wrap justify-center gap-6">
-                        {footerLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                {link.label}
-                            </a>
-                        ))}
-                    </nav>
-
-                    {/* Social Links */}
-                    <div className="flex items-center gap-4">
-                        {socialLinks.map((social) => (
-                            <a
-                                key={social.label}
-                                href={social.href}
-                                aria-label={social.label}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
-                            >
-                                <social.icon className="w-5 h-5" />
-                            </a>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
+  return (
+    <>
+      <footer className="site-footer">
+        <div className="shell footer-grid">
+          <p>© {new Date().getFullYear()} Daniel Otoo</p>
+          <nav aria-label="Social links">
+            <a href="https://github.com/blak-code-tech" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href="https://www.linkedin.com/in/daniel-otoo-bb6370160/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </nav>
+        </div>
+      </footer>
+      <a className="action back-top" href="#top" hidden={!showBackToTop} aria-label="Back to top">
+        <span>Back to top</span>
+        <ArrowUp size={19} aria-hidden="true" />
+      </a>
+    </>
+  )
+}
