@@ -1,168 +1,138 @@
-import { ArrowUpRight, Github } from "lucide-react";
-import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { animateDisclosure } from "@/disclosureMotion"
+import { ArrowUpRight, Bike, Box, Plus, Utensils } from "lucide-react"
+
 const projects = [
-    {
-        title: "FlowSynk",
-        description:
-            "An AI-powered social media automation platform. Automates responses, generates content, and simplifies workflows using OpenAI & Gemini.",
-        image: "/projects/flowsynk.png",
-        tags: ["Next.js", "Nest.js", "Convex", "OpenAI", "TypeScript"],
-        link: "https://www.flowsynk.com/",
-    },
-    {
-        title: "react-apple-tv-card",
-        description:
-            "A React 3D card library with 3D rotation, parallax, and smooth animations. Built with Framer Motion and fully TypeScript compatible.",
-        image: "/projects/apple-tv-card.png",
-        tags: ["NPM Package", "React", "TypeScript", "Framer Motion"],
-        link: "https://github.com/blak-code-tech/react-apple-tv-card",
-        github: "https://github.com/blak-code-tech/react-apple-tv-card",
-    },
-    {
-        title: "Styleo",
-        description:
-            "A comprehensive beauty & salon booking platform (Web, Android, iOS) with vendor management, KYC, and real-time bookings.",
-        image: "/projects/styleo.png",
-        tags: ["Next.js", "Convex", "React Native", "TypeScript"],
-        link: "https://styleoapp.com/",
-    },
-    {
-        title: "Accra Lions FC",
-        description:
-            "Official website for the football club. Features optimized data fetching, smooth Framer Motion animations, and a mobile-first responsive design.",
-        image: "/projects/alfc.png",
-        tags: ["Next.js", "Tailwind", "Zustand", "Framer Motion"],
-        link: "https://accralions.com/",
-    },
-    {
-        title: "Vicdade",
-        description:
-            "Real-time web and mobile applications featuring live interactions and optimized performance. Built for Tagg using Next.js and React Native.",
-        image: "/projects/vidcade.png",
-        tags: ["Next.js", "React Native", "Ably", "Real-time"],
-        link: "https://www.sophiemchen.com/vidcade",
-    },
-    {
-        title: "Adventist Hymnal App",
-        description:
-            "A cross-platform mobile app with 40,000+ installs. Features hymns in 8+ languages, search, favorites, and tablet optimization.",
-        image: "/projects/adventist-hymnal.png",
-        tags: ["Mobile", "Java", "Android", "Cross-platform"],
-        link: "https://hymnal.otoverse.org",
-    },
-];
+  {
+    key: "flowsynk",
+    name: "FlowSynk",
+    category: "AI and social operations",
+    role: "Founder & Lead Engineer",
+    summary: "A workspace for social teams to publish, automate replies, and turn customer conversations into leads.",
+    contribution: "I built the systems behind AI-assisted content, conversation workflows, and real-time analytics. I designed the media processing pipeline with BullMQ and Redis and reduced storage costs with automated cleanup and lifecycle rules.",
+    result: { metric: "~25%", description: "lower cloud storage costs" },
+    technologies: ["Next.js", "NestJS", "Convex", "Redis"],
+    image: "/projects/flowsynk.webp",
+    imageAlt: "FlowSynk homepage hero showing its pitch for converting social engagement into leads and revenue",
+    imageSize: [1440, 920],
+    url: "https://www.flowsynk.com/",
+  },
+  {
+    key: "sendam",
+    name: "SendAm",
+    category: "Mobility and logistics",
+    role: "Lead Engineer · Contract",
+    summary: "A Ghanaian mobility platform for booking rides, sending packages, and ordering food.",
+    contribution: "I led MVP delivery and designed the architecture across customer, rider, merchant, and admin systems. That work included shared workflows for matching, pricing, payments, and delivery notifications.",
+    result: { metric: "3 services", description: "on one dispatch and tracking system" },
+    technologies: ["React Native", "NestJS", "Prisma", "PostgreSQL"],
+    url: "https://sendamcharle.com/",
+  },
+  {
+    key: "hymnal",
+    name: "Adventist Hymnal",
+    category: "Offline-first consumer app",
+    role: "Creator & Engineer",
+    summary: "A multilingual hymnal built for worship wherever connectivity is limited.",
+    contribution: "I implemented offline access and local media caching for the mobile app, and built a cross-platform desktop application with Electron, React, and Vite.",
+    result: { metric: "40,000+", description: "app installs by December 2026" },
+    technologies: ["Offline-first", "Electron", "React", "TypeScript"],
+    image: "/projects/adventist-hymnal.webp",
+    imageAlt: "Adventist Hymnal website showing its mobile hymn library",
+    imageSize: [1000, 556],
+    url: "https://hymnal.otoverse.org/",
+  },
+  {
+    key: "styleo",
+    name: "Styleo",
+    category: "Booking and marketplace",
+    role: "Lead Engineer · Contracts",
+    summary: "A beauty and salon booking platform for web, Android, and iOS.",
+    contribution: "At PrimeStrategy, I led a four-person team through architecture and release. I later led infrastructure, CI/CD, and environment management for Styleo at Lider Technologies.",
+    result: { metric: "3.5 months", description: "from kickoff to MVP launch" },
+    additionalResult: "Automated vendor verification reduced manual onboarding effort by 90%.",
+    technologies: ["Next.js", "React Native", "Convex", "CI/CD"],
+    image: "/projects/styleo.webp",
+    imageAlt: "Styleo beauty and salon booking experience",
+    imageSize: [1000, 667],
+    url: "https://styleoapp.com/",
+  },
+]
 
-export const Projects = () => {
-    return (
-        <section id="projects" className="py-32 relative overflow-hidden">
-            {/* Bg glows */}
-            <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
-            <div className="container mx-auto px-6 relative z-10">
-                {/* Section Header */}
-                <div className="text-center mx-auto max-w-3xl mb-16">
-                    <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-                        Featured Work
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-                        Projects that
-                        <span className="font-serif italic font-normal text-white">
-                            {" "}
-                            make an impact.
-                        </span>
-                    </h2>
-                    <p className="text-muted-foreground animate-fade-in animation-delay-200">
-                        A selection of my recent work, from complex web applications to
-                        innovative tools that solve real-world problems.
-                    </p>
-                </div>
+function ProjectVisual({ project }) {
+  return (
+    <div className={`project-visual visual-${project.key}`}>
+      {project.image ? (
+        <div className="product-frame">
+          <img src={project.image} alt={project.imageAlt} width={project.imageSize[0]} height={project.imageSize[1]} loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <div className="mobility-art" aria-hidden="true">
+          <div className="route route-outer" />
+          <div className="route route-inner" />
+          <div className="route-node node-bike"><Bike size={25} /></div>
+          <div className="route-node node-parcel"><Box size={23} /></div>
+          <div className="route-node node-food"><Utensils size={22} /></div>
+          <span className="mobility-title">SendAm<span>.</span></span>
+        </div>
+      )}
+    </div>
+  )
+}
 
-                {/* Projects Grid */}
-                <div className="grid md:grid-cols-2 gap-8">
-                    {projects.map((project, idx) => (
-                        <div
-                            key={idx}
-                            className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
-                            style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-                        >
-                            {/* Image */}
-                            <div className="relative overflow-hidden aspect-video">
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                                <div
-                                    className="absolute inset-0 
-                    bg-gradient-to-t from-card via-card/50
-                    to-transparent opacity-60"
-                                />
-                                {/* Overlay Links */}
-                                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <a
-                                        href={project.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                                    >
-                                        <ArrowUpRight className="w-5 h-5" />
-                                    </a>
-                                    {project.github && <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                                    >
-                                        <Github className="w-5 h-5" />
-                                    </a>}
-                                </div>
-                            </div>
+function ProjectCard({ project }) {
+  return (
+    <article className={`project project-${project.key}`} aria-labelledby={`project-${project.key}`}>
+      <figure className="project-figure">
+        <ProjectVisual project={project} />
+        <figcaption className="project-result">
+          <strong>{project.result.metric}</strong>{" "}
+          <span>{project.result.description}</span>
+        </figcaption>
+      </figure>
+      <div className="project-copy">
+        <p className="eyebrow">{project.category}</p>
+        <div className="project-title-row">
+          <h3 id={`project-${project.key}`}>{project.name}</h3>
+          <a className="round-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`}>
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </a>
+        </div>
+        <p className="project-role">{project.role}</p>
+        <p className="project-summary">{project.summary}</p>
+        <ul className="tags" aria-label="Technology">
+          {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+        </ul>
+        <details className="project-details" onToggle={animateDisclosure}>
+          <summary>What I built <Plus size={17} aria-hidden="true" /></summary>
+          <div className="disclosure-content">
+            <p>{project.contribution}</p>
+            {project.additionalResult && <p>{project.additionalResult}</p>}
+          </div>
+        </details>
+      </div>
+    </article>
+  )
+}
 
-                            {/* Content */}
-                            <div className="p-6 space-y-4">
-                                <div className="flex items-start justify-between">
-                                    <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                                        {project.title}
-                                    </h3>
-                                    <ArrowUpRight
-                                        className="w-5 h-5 
-                    text-muted-foreground group-hover:text-primary
-                    group-hover:translate-x-1 
-                    group-hover:-translate-y-1 transition-all"
-                                    />
-                                </div>
-                                <p className="text-muted-foreground text-sm">
-                                    {project.description}
-                                </p>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.tags.map((tag, tagIdx) => (
-                                        <span
-                                            key={tagIdx}
-                                            className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+export function Projects() {
+  const [flowSynk, sendAm, hymnal, styleo] = projects
 
-                {/* View All CTA */}
-                <div className="text-center mt-12 animate-fade-in animation-delay-500">
-                    <a
-                        href="https://github.com/blak-code-tech?tab=repositories"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <AnimatedBorderButton>
-                            View All Projects
-                            <ArrowUpRight className="w-5 h-5" />
-                        </AnimatedBorderButton>
-                    </a>
-                </div>
-            </div>
-        </section>
-    );
-};
+  return (
+    <section id="projects" className="work" aria-labelledby="work-title">
+      <div className="shell">
+        <div className="section-heading work-heading">
+          <div><p className="eyebrow">Portfolio</p><h2 id="work-title">Selected work<span>.</span></h2></div>
+          <p>From social automation to mobility and offline apps, here’s what I helped ship and the engineering behind it.</p>
+        </div>
+        <div className="project-grid">
+          <ProjectCard project={flowSynk} />
+          <div className="project-pair">
+            <ProjectCard project={sendAm} />
+            <ProjectCard project={hymnal} />
+          </div>
+          <ProjectCard project={styleo} />
+        </div>
+      </div>
+    </section>
+  )
+}
