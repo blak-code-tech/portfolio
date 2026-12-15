@@ -1,5 +1,6 @@
 import { animateDisclosure } from "@/disclosureMotion"
-import { ArrowUpRight, Bike, Box, Plus, Utensils } from "lucide-react"
+import { DispatchMap } from "@/components/DispatchMap"
+import { ArrowUpRight, Plus } from "lucide-react"
 
 const projects = [
   {
@@ -65,23 +66,14 @@ function ProjectVisual({ project }) {
         <div className="product-frame">
           <img src={project.image} alt={project.imageAlt} width={project.imageSize[0]} height={project.imageSize[1]} loading="lazy" decoding="async" />
         </div>
-      ) : (
-        <div className="mobility-art" aria-hidden="true">
-          <div className="route route-outer" />
-          <div className="route route-inner" />
-          <div className="route-node node-bike"><Bike size={25} /></div>
-          <div className="route-node node-parcel"><Box size={23} /></div>
-          <div className="route-node node-food"><Utensils size={22} /></div>
-          <span className="mobility-title">SendAm<span>.</span></span>
-        </div>
-      )}
+      ) : <DispatchMap />}
     </div>
   )
 }
 
 function ProjectCard({ project }) {
   return (
-    <article className={`project project-${project.key}`} aria-labelledby={`project-${project.key}`}>
+    <article id={project.key} className={`project project-${project.key}`} aria-labelledby={`project-${project.key}`}>
       <figure className="project-figure">
         <ProjectVisual project={project} />
         <figcaption className="project-result">

@@ -47,7 +47,8 @@ export function mountPortfolioCursor(cursor) {
       else if (target.closest("a[download]")) mode = "download"
       else mode = target.closest(actionTargets) ? "action" : "default"
       cursor.dataset.mode = mode
-      cursor.dataset.surface = target.closest(".work, .about, .contact") ? "light" : "dark"
+      const light = target.closest(".work, .about, .contact") && !target.closest(".dispatch-replay, .message-surface, .action-dark")
+      cursor.dataset.surface = light ? "light" : "dark"
     }
 
     setPointX(x)

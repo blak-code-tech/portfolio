@@ -1,7 +1,7 @@
 import { ArrowDown, Download } from "lucide-react"
 import { StackExplorer } from "@/components/StackExplorer"
 
-export function Hero() {
+export function Hero({ stack }) {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="shell">
@@ -23,7 +23,7 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <StackExplorer />
+          <StackExplorer ref={stack} />
         </div>
         <dl className="hero-facts">
           <div><dt>Based in</dt><dd>Accra, Ghana</dd></div>

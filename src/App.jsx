@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import { Opening } from "@/components/Opening"
 import { Navbar } from "@/layout/Navbar"
 import { Hero } from "@/sections/Hero"
 import { Projects } from "@/sections/Projects"
@@ -7,11 +8,19 @@ import { About } from "@/sections/About"
 import { Contact } from "@/sections/Contact"
 import { Footer } from "@/layout/Footer"
 
+function shouldPlayOpening() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
+  const navigation = performance.getEntriesByType("navigation")[0]
+  // A reload can retain a section hash or a browser-restored scroll position.
+  return navigation?.type === "reload" || (!window.location.hash && window.scrollY < 20)
+}
+
 function App() {
   const main = useRef(null)
   const opening = useRef(null)
+  const stack = useRef(null)
   const animation = useRef(null)
-  const [showOpening, setShowOpening] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  const [showOpening, setShowOpening] = useState(shouldPlayOpening)
   const finishOpening = useCallback(() => setShowOpening(false), [])
 
   const dismissOpening = useCallback(() => {
@@ -28,16 +37,16 @@ function App() {
     if (!showOpening) return
 
     function skipOnKey(event) {
-      if (event.key === "Escape" || event.key === "Tab") dismissOpening()
+      if (["Escape", "Tab", "PageDown", "End", "ArrowDown", " "].includes(event.key)) dismissOpening()
     }
 
-    const timeout = window.setTimeout(() => {
-      if (!animation.current) dismissOpening()
-    }, 1750)
+    window.addEventListener("touchmove", dismissOpening, { once: true, passive: true })
+    window.addEventListener("hashchange", dismissOpening)
     document.addEventListener("keydown", skipOnKey)
     window.addEventListener("wheel", dismissOpening, { once: true, passive: true })
     return () => {
-      window.clearTimeout(timeout)
+      window.removeEventListener("touchmove", dismissOpening)
+      window.removeEventListener("hashchange", dismissOpening)
       document.removeEventListener("keydown", skipOnKey)
       window.removeEventListener("wheel", dismissOpening)
     }
@@ -60,7 +69,7 @@ function App() {
       loading = true
       try {
         const { mountPortfolioMotion } = await import("./portfolioMotion")
-        if (!disposed && !preference.matches) animation.current = mountPortfolioMotion(root, intro, finishOpening)
+        if (!disposed && !preference.matches) animation.current = mountPortfolioMotion(root, intro, finishOpening, stack)
       } catch {
         if (!disposed) finishOpening()
       } finally {
@@ -68,11 +77,10 @@ function App() {
       }
     }
 
-    const frame = requestAnimationFrame(prepareMotion)
+    void prepareMotion()
     preference.addEventListener("change", prepareMotion)
     return () => {
       disposed = true
-      cancelAnimationFrame(frame)
       preference.removeEventListener("change", prepareMotion)
       animation.current?.dispose()
       animation.current = null
@@ -81,16 +89,7 @@ function App() {
 
   return (
     <>
-      <div className="site-opening" ref={opening} hidden={!showOpening}>
-        <div className="opening-panel opening-panel-top" aria-hidden="true" />
-        <div className="opening-panel opening-panel-bottom" aria-hidden="true" />
-        <div className="opening-lockup" aria-hidden="true">
-          <span className="opening-role eyebrow">Software engineering portfolio</span>
-          <div className="opening-wordmark"><span>Daniel</span> <span>Otoo<i>.</i></span></div>
-          <span className="opening-rule" />
-        </div>
-        <button className="opening-skip" type="button" onClick={dismissOpening}>Skip intro <span aria-hidden="true">↗</span></button>
-      </div>
+      <Opening openingRef={opening} hidden={!showOpening} onSkip={dismissOpening} />
       <div className="portfolio-cursor" aria-hidden="true">
         <span className="cursor-halo"><span className="cursor-ring" /></span>
         <span className="cursor-point"><span className="cursor-dot" /><span className="cursor-drag">Drag</span></span>
@@ -98,7 +97,7 @@ function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
       <main ref={main} id="main" tabIndex={-1}>
-        <Hero />
+        <Hero stack={stack} />
         <Projects />
         <Experience />
         <About />

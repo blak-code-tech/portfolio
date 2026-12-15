@@ -1,30 +1,42 @@
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Code2, Layers3, Rotate3D, Server } from "lucide-react"
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react"
+import { Code2, Layers3, Rotate3D, Server, MoveHorizontal } from "lucide-react"
 
 const layers = [
   {
     name: "Interfaces",
+    still: "/stack/interfaces.webp",
     icon: Layers3,
     description: "React and React Native for the screens people use, from the Styleo booking flow to the offline hymnal.",
   },
   {
     name: "Services",
+    still: "/stack/services.webp",
     icon: Code2,
     description: "APIs and real-time workflows behind the interface, like shared dispatch and live tracking in SendAm.",
   },
   {
     name: "Infrastructure",
+    still: "/stack/infrastructure.webp",
     icon: Server,
     description: "The queues, deployments, and storage behind production. In FlowSynk, that includes the media pipeline.",
   },
 ]
 
-export function StackExplorer() {
+export function StackExplorer({ ref }) {
   const stage = useRef(null)
   const scene = useRef(null)
   const selection = useRef(0)
   const [activeLayer, setActiveLayer] = useState(0)
   const [ready, setReady] = useState(false)
+
+  // Keep the most recent timeline pose even if WebGL finishes loading midway.
+  const pose = useRef({ assembly: 1, scroll: 0 })
+  useImperativeHandle(ref, () => ({
+    setPose(next) {
+      Object.assign(pose.current, next)
+      scene.current?.wake()
+    },
+  }), [])
 
   const selectLayer = useCallback((index) => {
     selection.current = index
@@ -59,8 +71,10 @@ export function StackExplorer() {
         attempted = true
         scene.current = mountStackScene(element, context, {
           initialLayer: selection.current,
+          pose: pose.current,
           onSelect: selectLayer,
           onContextLost: () => setReady(false),
+          onContextRestored: () => setReady(true),
         })
         setReady(true)
       } catch {
@@ -114,27 +128,26 @@ export function StackExplorer() {
 
   return (
     <section className="stack-explorer" aria-labelledby="stack-title">
-      <header className="stack-header">
-        <div>
-          <h2 id="stack-title" className="eyebrow">How I build</h2>
-          <p>{ready ? "Drag to turn · Select a layer" : "Select a layer to explore"}</p>
-        </div>
-        {ready && (
-          <button className="stack-rotate" type="button" onClick={() => scene.current?.rotateView()} aria-label="Rotate the 3D stack">
-            <Rotate3D size={19} aria-hidden="true" />
-          </button>
-        )}
-      </header>
+      <h2 id="stack-title" className="eyebrow">How I build</h2>
+      {ready && (
+        <button className="stack-rotate" type="button" onClick={() => scene.current?.rotateView()} aria-label="Rotate the 3D stack" title="Rotate the 3D stack">
+          <Rotate3D size={19} aria-hidden="true" />
+        </button>
+      )}
       <div className="stack-stage" ref={stage} data-ready={ready} aria-hidden="true">
-        <div className="stack-fallback">
-          {layers.map(({ name, icon }, index) => {
-            const Icon = icon
-            return <div key={name} className="stack-fallback-layer" data-active={activeLayer === index}>
-              <Icon size={25} />
-              <span>{name}</span>
-            </div>
-          })}
-        </div>
+        <svg className="stack-orbits" viewBox="0 0 600 410" fill="none">
+          <g transform="rotate(-18 300 205)">
+            <ellipse cx="300" cy="205" rx="297" ry="133" />
+            <ellipse cx="300" cy="205" rx="280" ry="123" strokeDasharray="2 7" />
+            <path d="M-3 205H9 M3 199V211 M591 205H603 M597 199V211" stroke="var(--lime)" />
+          </g>
+        </svg>
+        {!ready && (
+          <img className="stack-fallback" src={layers[activeLayer].still} width="912" height="720" alt="" decoding="async" />
+        )}
+      </div>
+      <div className="stack-hint">
+        {ready ? <><MoveHorizontal size={15} aria-hidden="true" /> Drag to rotate</> : "Select a layer to explore"}
       </div>
       <div className="stack-panel">
         <div className="stack-controls" role="group" aria-label="Explore the engineering layers">
@@ -145,7 +158,9 @@ export function StackExplorer() {
             </button>
           })}
         </div>
-        <p id="stack-description" className="stack-description" aria-live="polite">{layers[activeLayer].description}</p>
+        <p id="stack-description" className="stack-description" aria-live="polite">
+          <span key={activeLayer}>{layers[activeLayer].description}</span>
+        </p>
       </div>
     </section>
   )

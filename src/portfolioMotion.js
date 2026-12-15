@@ -1,5 +1,7 @@
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { mountContactOrbit, mountDispatchMap } from "./sectionMotion"
+import { playEntrance } from "./openingMotion"
 import { mountPortfolioCursor } from "./portfolioCursor"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -10,7 +12,8 @@ const clearMotion = "transform,opacity"
 function scrollTimeline(trigger, start = "top 86%") {
   return gsap.timeline({
     defaults: { duration: 0.82, ease, clearProps: clearMotion },
-    scrollTrigger: { trigger, start, once: true },
+    // Play once without removing triggers mid-refresh when breakpoints change.
+    scrollTrigger: { trigger, start, toggleActions: "play none none none" },
   })
 }
 
@@ -26,12 +29,12 @@ function bindActionMotion(contextSafe, reducedPointer) {
 
     let offset = { x: -5, y: 5, rotation: -12 }
     if (control.hasAttribute("download")) offset = { y: -8 }
-    if (control.classList.contains("action-lime")) offset = { y: -10 }
+    if (control.matches(".hero-actions .action-lime")) offset = { y: -10 }
     if (control.classList.contains("stack-rotate")) offset = { rotation: -42, scale: 0.85 }
     if (control.classList.contains("stack-select")) offset = { y: 4, scale: 0.82 }
 
     gsap.fromTo(icon, offset, {
-      x: 0, y: 0, rotation: 0, scale: 1, duration: .58, ease: "back.out(2.8)", overwrite: true, clearProps: "transform",
+      x: 0, y: 0, rotation: 0, scale: 1, duration: .58, ease, overwrite: true, clearProps: "transform",
     })
   })
 
@@ -39,7 +42,7 @@ function bindActionMotion(contextSafe, reducedPointer) {
     const control = target.closest(controls)
     if (!control) return
     gsap.fromTo(control, { scale: 0.94 }, {
-      scale: 1, duration: 0.42, ease: "back.out(2.4)", overwrite: "auto", clearProps: "transform",
+      scale: 1, duration: 0.42, ease, overwrite: "auto", clearProps: "transform",
     })
   })
 
@@ -53,44 +56,10 @@ function bindActionMotion(contextSafe, reducedPointer) {
   }
 }
 
-function playEntrance(opening, wide, onOpeningDone) {
-  const atTop = !window.location.hash && window.scrollY < 20
-  const hero = atTop && gsap.timeline({ paused: true, defaults: { duration: 0.72, ease, clearProps: clearMotion } })
-      .from(".hero-role", { y: 14, opacity: 0.25 })
-      .from(".hero-line > span", { yPercent: 102, rotate: 4, stagger: 0.12, duration: 0.91 }, "<0.09")
-      .from(".hero-intro", { x: -24, opacity: 0.2 }, "-=0.54")
-      .from(".hero-actions .action", { y: 26, opacity: 0.25, stagger: 0.11 }, "-=0.56")
-      .from(".stack-explorer", { x: wide ? 42 : 0, y: wide ? 0 : 24, scale: 0.94, opacity: 0.35, duration: 1.04 }, 0.15)
-      .from(".hero-facts > div", { y: 15, opacity: 0.24, stagger: 0.075 }, "-=0.48")
-
-  if (!opening || opening.hidden) {
-    if (hero) hero.play()
-    return
-  }
-
-  const intro = gsap.timeline({ onComplete: onOpeningDone, defaults: { ease: "power3.inOut" } })
-    .addLabel("titleExit", 2.63)
-    .addLabel("heroReveal", "titleExit+=0.15")
-    .from(opening.querySelector(".opening-role"), { y: 12, opacity: 0, duration: 0.34 }, 0)
-    .from(opening.querySelectorAll(".opening-wordmark > span"), { yPercent: 106, rotate: 3, duration: 0.54, stagger: 0.08 }, 0.02)
-    .fromTo(opening.querySelector(".opening-rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.62 }, 0.07)
-    .to(opening.querySelector(".opening-lockup"), { y: -20, opacity: 0, duration: 0.27 }, "titleExit")
-    .to(opening.querySelector(".opening-skip"), { opacity: 0, duration: 0.2 }, "titleExit+=0.1")
-    .to(opening.querySelector(".opening-panel-top"), { yPercent: -103, duration: 0.52 }, "heroReveal")
-    .to(opening.querySelector(".opening-panel-bottom"), { yPercent: 103, duration: 0.52 }, "heroReveal")
-    .call(() => { if (hero) hero.play() }, [], "heroReveal+=0.04")
-
-  return () => {
-    if (opening.hidden) return
-    intro.kill()
-    if (hero) hero.progress(1).pause()
-    onOpeningDone()
-  }
-}
-
-export function mountPortfolioMotion(root, opening, onOpeningDone) {
+export function mountPortfolioMotion(root, opening, onOpeningDone, stack) {
   const motion = gsap.matchMedia()
   let skipOpening
+  let entered = false
 
   motion.add({
     motionAllowed: "(prefers-reduced-motion: no-preference)",
@@ -101,11 +70,20 @@ export function mountPortfolioMotion(root, opening, onOpeningDone) {
     const { motionAllowed, wide, coarse, fineHover } = context.conditions
     if (!motionAllowed) return
 
-    if (performance.now() < 1800) {
-      skipOpening = playEntrance(opening, wide, onOpeningDone)
+    if (!entered && !opening.hidden) {
+      entered = true
+      skipOpening = playEntrance(root, opening, stack, onOpeningDone)
     } else {
       onOpeningDone()
     }
+
+    const pose = { scroll: 0 }
+    gsap.to(pose, {
+      scroll: 1,
+      ease: "none",
+      onUpdate: () => stack.current?.setPose({ scroll: pose.scroll }),
+      scrollTrigger: { trigger: ".stack-stage", start: "clamp(center 45%)", end: "bottom top", scrub: .28 },
+    })
 
     const work = root.querySelector(".work-heading")
     scrollTimeline(work)
@@ -121,19 +99,27 @@ export function mountPortfolioMotion(root, opening, onOpeningDone) {
       const tiles = [".eyebrow", ".project-title-row", ".project-role", ".project-summary", ".tags", ".project-details"]
         .map((selector) => copy.querySelector(selector))
 
-      scrollTimeline(project, "top 89%")
-        .from(figure, { x: direction * (wide ? 50 : 18), y: 26, scale: 0.93, opacity: 0.42, duration: 1.03 })
-        .from(tiles, { x: -direction * (wide ? 26 : 10), y: 12, opacity: 0.34, stagger: 0.075 }, "<0.18")
+      // Scroll owns y, the reveal owns rotation and scale, and hover uses CSS scale.
+      const art = visual.firstElementChild
+      scrollTimeline(project, "top 91%")
+        .from(visual, {
+          clipPath: direction < 0 ? "inset(0% 92% 0% 0%)" : "inset(0% 0% 0% 92%)",
+          duration: .93, clearProps: "clipPath",
+        })
+        .from(art, { scale: 1.22, rotation: direction * 4, opacity: .65, duration: 1.16, clearProps: "opacity" }, "<")
+        .from(figure.querySelector(".project-result"), { y: 14, opacity: 0, duration: .52 }, "<0.35")
+        .from(tiles, { x: -direction * (wide ? 26 : 10), y: 12, opacity: 0.34, stagger: 0.075 }, "<0.02")
 
-      if (wide) {
-        const art = visual.firstElementChild
-        gsap.fromTo(art, { y: -12 }, {
-          y: 12,
+      if (wide && art.classList.contains("product-frame")) {
+        gsap.fromTo(art, { y: -10 }, {
+          y: 10,
           ease: "none",
           scrollTrigger: { trigger: visual, start: "top bottom", end: "bottom top", scrub: 0.5 },
         })
       }
     })
+
+    const unbindMap = mountDispatchMap(root.querySelector(".visual-sendam"))
 
     const experience = root.querySelector(".experience")
     const timeline = experience.querySelector(".experience-timeline")
@@ -162,7 +148,9 @@ export function mountPortfolioMotion(root, opening, onOpeningDone) {
     const contact = root.querySelector(".contact")
     scrollTimeline(contact, "top 82%")
       .from(contact.querySelectorAll(".section-heading > *"), { x: wide ? -40 : -18, y: 26, opacity: 0.28, stagger: 0.105 })
-      .from(contact.querySelector(".contact-details"), { x: wide ? 55 : 18, y: 24, opacity: 0.35, duration: 0.94 }, "<0.28")
+      .from(contact.querySelector(".contact-composer"), { x: wide ? 55 : 18, y: 24, opacity: 0.35, duration: 0.94 }, "<0.28")
+
+    const unbindOrbit = mountContactOrbit(contact, fineHover)
 
     const footer = document.querySelector(".site-footer")
     scrollTimeline(footer, "top bottom")
@@ -179,7 +167,10 @@ export function mountPortfolioMotion(root, opening, onOpeningDone) {
     layout.observe(root)
 
     return () => {
+      stack.current?.setPose({ assembly: 1, scroll: 0 })
       skipOpening = undefined
+      unbindMap()
+      unbindOrbit()
       unbindActions()
       unbindCursor?.()
       layout.disconnect()
