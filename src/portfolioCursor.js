@@ -1,6 +1,6 @@
 import { gsap } from "gsap"
 
-const nativeTargets = ".site-opening, input, textarea, select, [contenteditable], iframe"
+const nativeTargets = ".study, .site-opening, input, textarea, select, [contenteditable], iframe"
 const actionTargets = "a[href], button:not(:disabled), summary"
 
 export function mountPortfolioCursor(cursor) {

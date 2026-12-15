@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { useEffect, useState } from "react"
+import { MusicButton } from "@/components/Soundtrack"
 
 export function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false)
@@ -24,6 +25,7 @@ export function Footer() {
           </nav>
         </div>
       </footer>
+      {showBackToTop && <MusicButton floating />}
       <a className="action back-top" href="#top" hidden={!showBackToTop} aria-label="Back to top">
         <span>Back to top</span>
         <ArrowUp size={19} aria-hidden="true" />

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Download } from "lucide-react"
+import { MusicButton } from "@/components/Soundtrack"
 
 export function Navbar() {
   return (
@@ -14,6 +15,7 @@ export function Navbar() {
           <a href="#about">About</a>
         </nav>
         <div className="header-actions">
+          <MusicButton />
           <a className="header-cv" href="/resume.pdf" download="Daniel_Otoo_CV.pdf" aria-label="Download CV">
             <Download size={15} aria-hidden="true" /> <span>CV</span>
           </a>

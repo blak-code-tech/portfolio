@@ -1,0 +1,47 @@
+.music {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .44rem;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: 650 .85rem/1 "Instrument Sans Variable", sans-serif;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.music:hover, .music:focus-visible { color: var(--lime); }
+.music-speaker { display: none; }
+.equalizer { display: flex; align-items: center; gap: 2px; color: var(--lime); height: 1rem; }
+.equalizer i { width: 2px; height: 100%; background: currentColor; scale: 1 .4; }
+.equalizer i:nth-child(2) { scale: 1 .85; animation-delay: -.35s; }
+.equalizer i:nth-child(3) { scale: 1 .65; animation-delay: -.91s; }
+.equalizer i:nth-child(4) { scale: 1 1; animation-delay: -.63s; }
+.equalizer i:nth-child(5) { animation-delay: -.17s; }
+@media (prefers-reduced-motion: no-preference) {
+  .music[data-playing=true] i { animation-name: chords; animation-duration: .88s; animation-iteration-count: infinite; animation-direction: alternate; }
+  @keyframes chords { 0% { scale: 1 .2; } 50% { scale: 1 .85; } 75% { scale: 1 .5; } 100% { scale: 1 1; } }
+}
+.music.music-float {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  border: 1px solid #8b9b61;
+  background: var(--ink);
+  height: 3rem;
+  padding-inline: .85rem;
+  z-index: 5;
+}
+.study-header .shell:has(.music) .eyebrow { display: none; }
+@media (max-width: 1050px) {
+  .header-actions .music span:first-of-type { display: none; }
+}
+@media (max-width: 720px) {
+  .music span:first-of-type { display: none; }
+  .music.music-float { padding-inline: .55rem; }
+  .header-actions .music { width: 2.75rem; justify-content: center; }
+  .header-actions .music-transport, .header-actions .equalizer { display: none; }
+  .header-actions .music-speaker { display: block; }
+  .header-actions .music[data-playing=true] { color: var(--lime); }
+}
