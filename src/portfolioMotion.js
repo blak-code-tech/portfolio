@@ -96,8 +96,7 @@ export function mountPortfolioMotion(root, opening, onOpeningDone, stack) {
       const figure = project.querySelector(".project-figure")
       const visual = project.querySelector(".project-visual")
       const copy = project.querySelector(".project-copy")
-      const tiles = [".eyebrow", ".project-title-row", ".project-role", ".project-summary", ".tags", ".project-details"]
-        .map((selector) => copy.querySelector(selector))
+      const tiles = Array.from(copy.children)
 
       // Scroll owns y, the reveal owns rotation and scale, and hover uses CSS scale.
       const art = visual.firstElementChild
@@ -119,7 +118,7 @@ export function mountPortfolioMotion(root, opening, onOpeningDone, stack) {
       }
     })
 
-    const unbindMap = mountDispatchMap(root.querySelector(".visual-sendam"))
+    const unbindMap = mountDispatchMap(root.querySelector("#sendam .visual-sendam"))
 
     const experience = root.querySelector(".experience")
     const timeline = experience.querySelector(".experience-timeline")

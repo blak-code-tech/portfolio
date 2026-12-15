@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Opening } from "@/components/Opening"
+import { Soundtrack } from "@/components/Soundtrack"
 import { Navbar } from "@/layout/Navbar"
 import { Hero } from "@/sections/Hero"
 import { Projects } from "@/sections/Projects"
@@ -9,6 +10,7 @@ import { Contact } from "@/sections/Contact"
 import { Footer } from "@/layout/Footer"
 
 function shouldPlayOpening() {
+  if (window.location.hash.startsWith("#work/") || window.location.hash === "#playground") return false
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
   const navigation = performance.getEntriesByType("navigation")[0]
   // A reload can retain a section hash or a browser-restored scroll position.
@@ -88,7 +90,7 @@ function App() {
   }, [finishOpening])
 
   return (
-    <>
+    <Soundtrack ready={!showOpening}>
       <Opening openingRef={opening} hidden={!showOpening} onSkip={dismissOpening} />
       <div className="portfolio-cursor" aria-hidden="true">
         <span className="cursor-halo"><span className="cursor-ring" /></span>
@@ -104,7 +106,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </Soundtrack>
   )
 }
 

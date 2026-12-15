@@ -1,3 +1,4 @@
+import { useId } from "react"
 import { CarFront, Package, RotateCcw, Utensils } from "lucide-react"
 
 const routes = [
@@ -16,10 +17,11 @@ const routes = [
 ]
 
 function Streets() {
+  const id = useId()
   return (
     <>
       <defs>
-        <pattern id="blocks" width="150" height="112" patternUnits="userSpaceOnUse">
+        <pattern id={`${id}-blocks`} width="150" height="112" patternUnits="userSpaceOnUse">
           <g stroke="#172625" strokeWidth="5" fill="#253633">
             <rect width="90" height="40" rx="6" />
             <rect y="40" width="44" height="72" rx="6" />
@@ -28,14 +30,14 @@ function Streets() {
             <rect x="90" y="64" width="60" height="48" rx="6" />
           </g>
         </pattern>
-        <pattern id="diagonal-blocks" href="#blocks" patternTransform="rotate(45)" />
-        <radialGradient id="map-shade" cx="0" cy="0" r=".55">
+        <pattern id={`${id}-diagonal-blocks`} href={`#${id}-blocks`} patternTransform="rotate(45)" />
+        <radialGradient id={`${id}-map-shade`} cx="0" cy="0" r=".55">
           <stop stopColor="#0c191a" />
           <stop offset="1" stopColor="#0c191a" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="720" height="404" fill="url(#blocks)" />
-      <path d="M0 132 134 248 281 404H0ZM301 0H720V107L490 190Z" fill="url(#diagonal-blocks)" />
+      <rect width="720" height="404" fill={`url(#${id}-blocks)`} />
+      <path d="M0 132 134 248 281 404H0ZM301 0H720V107L490 190Z" fill={`url(#${id}-diagonal-blocks)`} />
       <path fill="#28493a" d="M271 123H325V195H271ZM471 318H543V363H471ZM24 279L75 330 49 356 0 307ZM648 121H701V166H648Z" />
       <path fill="#16373e" stroke="#365353" strokeWidth="3" d="M403 430 503 387Q527 377 542 377H591Q612 377 628 361L746 243V430Z" />
       <g fill="none" stroke="#3b504b" strokeWidth="4">
@@ -44,7 +46,7 @@ function Streets() {
         <path d="M-20 106 67 193Q88 214 88 241V287Q88 307 108 307H307Q329 307 344 322L386 364Q404 382 429 371L554 318Q574 310 595 310H720" strokeWidth="8" />
       </g>
       {routes.map(({ path }) => <path key={path} d={path} fill="none" stroke="#10201f" strokeWidth="15" />)}
-      <rect width="720" height="404" fill="url(#map-shade)" />
+      <rect width="720" height="404" fill={`url(#${id}-map-shade)`} />
     </>
   )
 }
@@ -72,7 +74,7 @@ function Vehicle({ type }) {
   )
 }
 
-export function DispatchMap() {
+export function DispatchMap({ still }) {
   return (
     <>
       <div className="mobility-art" aria-hidden="true">
@@ -103,9 +105,9 @@ export function DispatchMap() {
         </svg>
         <span className="mobility-title">SendAm<span>.</span></span>
       </div>
-      <button className="dispatch-replay" type="button" aria-label="Replay SendAm routes" title="Replay routes">
+      {!still && <button className="dispatch-replay" type="button" aria-label="Replay SendAm routes" title="Replay routes">
         <RotateCcw size={17} aria-hidden="true" />
-      </button>
+      </button>}
     </>
   )
 }
