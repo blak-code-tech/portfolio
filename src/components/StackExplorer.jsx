@@ -6,7 +6,7 @@ const layers = [
     name: "Interfaces",
     still: "/stack/interfaces.webp",
     icon: Layers3,
-    description: "React and React Native for the screens people use, from the Styleo booking flow to the offline hymnal.",
+    description: "React and React Native for Styleo’s booking flow, SwiftUI for ClipSkiff’s video controls.",
   },
   {
     name: "Services",

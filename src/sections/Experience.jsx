@@ -2,6 +2,7 @@ import { ArrowDownToLine } from "lucide-react"
 
 const roles = [
   { company: "FlowSynk", title: "Founder & Lead Engineer", period: "Nov 2024 – Present", description: "I lead product engineering for a social automation platform, from the web experience to the media pipeline and cloud infrastructure." },
+  { company: "Revelo", title: "AI Training Contributor, Game Development", period: "Dec 2026 – Present", description: "I build playable game prototypes for AI training, test them against written specifications and refine the gameplay based on reviewer feedback." },
   { company: "Mercor", title: "AI Training & Evaluation Reviewer", period: "Oct 2026 – Present", description: "I review software engineering submissions for technical accuracy and write feedback that helps contributors improve their work." },
   { company: "Lider Technologies", title: "Lead Engineer · Contract", period: "Mar – Aug 2026", description: "I led Styleo’s technical direction and owned CI/CD, monitoring, backups, and infrastructure across development and production." },
   { company: "SendAm", title: "Lead Engineer · Contract", period: "May – Jul 2026", description: "I led MVP delivery and designed the shared systems behind three mobility and logistics services." },

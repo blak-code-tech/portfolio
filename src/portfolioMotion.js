@@ -142,7 +142,11 @@ export function mountPortfolioMotion(root, opening, onOpeningDone, stack) {
     scrollTimeline(about.querySelector(".about-grid"), "top 83%")
       .from(about.querySelector(".portrait"), { x: wide ? -60 : -18, y: 22, scale: 0.91, opacity: 0.35, duration: 1.05 })
       .from(about.querySelector(".portrait img"), { scale: 1.28, duration: 1.15 }, "<")
-      .from(about.querySelectorAll(".about-copy > *"), { x: wide ? 38 : 13, y: 12, opacity: 0.36, stagger: 0.095 }, "<0.18")
+      .from(about.querySelectorAll(".about-copy > :not(.open-source)"), { x: wide ? 38 : 13, y: 12, opacity: 0.36, stagger: 0.095 }, "<0.18")
+
+    const openSource = about.querySelector(".open-source")
+    scrollTimeline(openSource, "top 90%")
+      .from(openSource.children, { y: 18, opacity: 0.35, stagger: 0.1, duration: 0.65 })
 
     const contact = root.querySelector(".contact")
     scrollTimeline(contact, "top 82%")
