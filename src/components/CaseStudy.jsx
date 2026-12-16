@@ -158,7 +158,10 @@ export function CaseStudy({ project, next, index, count, onBack, onNext, childre
             <p>{study.problem}</p>
             <div className="study-meta">
               <span>{project.role}</span>
-              <a href={project.url} target="_blank" rel="noreferrer">Visit site <ArrowUpRight /></a>
+              <span className="study-links">
+                <a href={project.url} target="_blank" rel="noreferrer">Visit site <ArrowUpRight /></a>
+                {project.storeUrl && <a href={project.storeUrl} target="_blank" rel="noreferrer">App Store <ArrowUpRight /></a>}
+              </span>
             </div>
           </div>
           {children}

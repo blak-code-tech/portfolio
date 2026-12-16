@@ -20,6 +20,22 @@ const projects = [
     url: "https://www.flowsynk.com/",
   },
   {
+    key: "clipskiff",
+    name: "ClipSkiff",
+    category: "Native iOS app",
+    role: "Creator & iOS Engineer",
+    summary: "Choose a file size and ClipSkiff makes a smaller copy of your video right on your iPhone or iPad. The original stays intact.",
+    question: "Can I send the whole video under 5 MB?",
+    contribution: "I built ClipSkiff in Swift and SwiftUI. The app reads the clip’s duration and audio tracks, then uses AVFoundation to make a smaller copy on the device. You can preview it before you share.",
+    result: { metric: "9 languages", description: "at launch on iPhone and iPad" },
+    technologies: ["Swift", "SwiftUI", "AVFoundation", "StoreKit 2"],
+    image: "/projects/clipskiff/fit.jpg",
+    imageAlt: "ClipSkiff on iPhone with a 5 MB limit selected for a 10.18 MB sunset video",
+    imageSize: [690, 1500],
+    url: "https://clipskiff.netlify.app/",
+    storeUrl: "https://apps.apple.com/app/clipskiff-video-compressor/id6847139789",
+  },
+  {
     key: "sendam",
     name: "SendAm",
     category: "Mobility and logistics",
@@ -71,6 +87,7 @@ function ProjectVisual({ project, onOpen }) {
           <img src={project.image} alt={project.imageAlt} width={project.imageSize[0]} height={project.imageSize[1]} loading={onOpen ? "lazy" : "eager"} decoding="async" />
         </div>
       ) : <DispatchMap still={!onOpen} />}
+      {project.key === "clipskiff" && <span className="skiff-wordmark" aria-hidden="true">ClipSkiff</span>}
       {onOpen && <a className="study-hit" href={`#work/${project.key}`} onClick={onOpen}
         tabIndex={-1} aria-label={`Read the ${project.name} case study`} />}
     </div>
@@ -118,7 +135,7 @@ function currentStudy() {
 
 export function Projects() {
   const [index, setIndex] = useState(currentStudy)
-  const [flowSynk, sendAm, hymnal, styleo] = projects
+  const [flowSynk, clipSkiff, sendAm, hymnal, styleo] = projects
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
 
@@ -159,10 +176,11 @@ export function Projects() {
       <div className="shell">
         <div className="section-heading work-heading">
           <div><p className="eyebrow">Portfolio</p><h2 id="work-title">Selected work<span>.</span></h2></div>
-          <p>I’ve built software for social teams, riders, congregations and salons. Each case study lets you try two scenarios and see how the product responds.</p>
+          <p>What happens when a video is too big to send or two riders accept the same job? Try two scenarios in each case study and see how the product responds.</p>
         </div>
         <div className="project-grid">
           <ProjectCard project={flowSynk} onOpen={openStudy} />
+          <ProjectCard project={clipSkiff} onOpen={openStudy} />
           <div className="project-pair">
             <ProjectCard project={sendAm} onOpen={openStudy} />
             <ProjectCard project={hymnal} onOpen={openStudy} />

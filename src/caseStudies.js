@@ -1,7 +1,7 @@
 import {
   AudioLines, Bike, BookOpen, CircleAlert, ClipboardCheck, ContactRound,
   Database, FileCheck2, Files, FileWarning, GitBranch, Headphones, Inbox, MapPin,
-  MessageCircle, MessagesSquare, Radio, Route, Search, UserCheck, WifiOff,
+  Film, Gauge, MessageCircle, MessagesSquare, Radio, Route, Search, Share, UserCheck, WifiOff,
 } from "lucide-react"
 
 // The diagrams illustrate a single request. They never read customer data or
@@ -31,6 +31,34 @@ export const studies = {
           [MessagesSquare, "Automation", "Keep the original context", "The updated preference arrives through the same conversation flow, with the original thread and service interest."],
           [Search, "Match", "Find the existing inquiry", "The conversation and the interest both match the wedding photography lead."],
           [ContactRound, "Update", "One lead, now up to date", "The existing lead keeps the conversation history and gains the new preference. The new-lead count stays the same."],
+        ],
+      },
+    ],
+  },
+  clipskiff: {
+    accent: "#ff996d",
+    problem: "Your six-second sunset video is 10.18 MB. The attachment limit is 5 MB. How do you send the whole clip without trimming the ending or guessing which quality setting will work?",
+    flow: "Fitting a 5 MB limit",
+    decision: "I made file size the control. ClipSkiff divides the available bits across the duration of the clip, reserves room for audio when present and leaves a margin for the finished file.",
+    tradeoff: "A second pass takes time and battery. If the first copy is too large, ClipSkiff retries at a lower bitrate. If it can’t fit the full clip, it asks for a larger limit.",
+    outcome: "I released ClipSkiff on the App Store with free single-video compression. For people who send clips regularly, I built a Pro upgrade with saved limits and batches of up to ten videos. StoreKit 2 handles purchases.",
+    scenarios: [
+      {
+        label: "Too large",
+        steps: [
+          [Film, "Choose", "A 10.18 MB sunset clip", "The sun disappears in the final second. You want the full six seconds, so trimming the end would lose the moment."],
+          [Gauge, "Budget", "Set the limit to 5 MB", "ClipSkiff reads the duration and checks for audio to work out how much data it can spend on each second of video."],
+          [Files, "Encode", "Make a smaller copy", "AVFoundation encodes a new MP4 on the device. The original video stays in your library."],
+          [FileCheck2, "Verify", "Check the ending", "ClipSkiff checks the actual file size and compares track durations with the original. Only a complete copy within the limit is ready to preview and share."],
+        ],
+      },
+      {
+        label: "Already fits",
+        steps: [
+          [Film, "Choose", "A 4 MB clip", "This time you pick a smaller video. The attachment limit is still 5 MB."],
+          [Gauge, "Compare", "Check the original size", "ClipSkiff compares the file’s byte count with the limit. The whole video already fits."],
+          [FileCheck2, "Keep", "Skip compression", "Encoding again could soften details without helping you send the file. ClipSkiff leaves the video as it is."],
+          [Share, "Share", "Send the original", "You can share the original immediately, with the same picture and sound and no wait for an export."],
         ],
       },
     ],
