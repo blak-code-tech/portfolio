@@ -1,0 +1,251 @@
+cv:
+  name: "Daniel Otoo"
+  headline: "Senior Full-Stack Software Engineer"
+  location: "Accra, Ghana"
+  email: "otoodaniel56@gmail.com"
+  phone: "+233 200 845159"
+  social_networks:
+    - network: "LinkedIn"
+      username: "daniel-otoo-bb6370160"
+    - network: "GitHub"
+      username: "blak-code-tech"
+
+  sections:
+    summary:
+      - "Senior full-stack software engineer with 5+ years of experience building SaaS platforms,
+        backend services and mobile apps. I founded FlowSynk to help social teams publish content
+        and turn customer conversations into leads. I’ve led teams delivering web, iOS and Android
+        products and published a multilingual hymnal with over 40,000 installs. My open-source
+        work includes {{count}} merged pull requests in Dreamshift and a separate fix I co-authored."
+
+    key_achievements:
+      - bullet: "Lead Engineer for SendAm, a multi-service mobility platform spanning
+          ride-hailing, package delivery, and food delivery."
+      - bullet: "Founder & Lead Engineer of FlowSynk, an AI-powered social automation
+          SaaS platform."
+      - bullet: "Built Adventist Hymnal App, achieving 40,000+ installs and a 4.6 Google
+          Play rating."
+      - bullet: "Contributed to a W³ Awards Silver-winning interactive web experience."
+      - bullet: "Reduced cloud storage costs by approximately 25% through infrastructure
+          automation."
+
+    experience:
+      - company: "FlowSynk"
+        position: "Founder & Lead Engineer"
+        start_date: 2024-11
+        end_date: "present"
+        location: "Accra, Ghana"
+        highlights:
+          - "Architecting and building an AI-powered social automation SaaS
+            platform using Next.js, TypeScript, NestJS, Convex, Redis,
+            and modern cloud infrastructure."
+          - "Extensively used shadcn/ui and Tailwind CSS to build reusable,
+            accessible React components and consistent interfaces across
+            production-oriented Next.js applications."
+          - "Developed a high-throughput media-processing pipeline using BullMQ
+            and Redis for video compression, resizing, trimming, and
+            background processing."
+          - "Integrated AI APIs to power intelligent content generation,
+            conversational agents, and automation workflows."
+          - "Built real-time analytics dashboards with drag-and-drop media
+            management and optimistic UI updates."
+          - "Reduced cloud storage costs by approximately 25% through automated
+            cleanup and lifecycle management systems."
+
+      - company: "Revelo"
+        position: "AI Training Contributor, Game Development"
+        start_date: 2026-12
+        end_date: present
+        highlights:
+          - "Build playable game prototypes from written specifications for AI training."
+          - "Test gameplay against task requirements and refine interactions based on reviewer feedback."
+
+      - company: "Mercor"
+        position: "AI Training & Evaluation Reviewer (Contract)"
+        start_date: 2026-10
+        end_date: "present"
+        location: "Accra, Ghana (Remote)"
+        highlights:
+          - "Review software engineering submissions against project rubrics
+            for technical accuracy and clarity, flag issues, and write
+            actionable feedback (Nov 2026–present)."
+          - "Wrote and reviewed AI training tasks, checked submissions against
+            quality guidelines, and returned tasks for revision when needed
+            (Oct–Nov 2026)."
+
+      - company: "Lider Technologies Ltd"
+        position: "Lead Engineer (Contract)"
+        start_date: 2026-03
+        end_date: 2026-08
+        location: "Accra, Ghana (Remote)"
+        highlights:
+          - "Led technical direction and infrastructure stability of the
+            Styleo platform."
+          - "Owned DevOps operations including CI/CD pipelines, monitoring,
+            backups, cloud infrastructure, and security hardening."
+          - "Managed development, staging, and production environments to
+            ensure uptime and scalability."
+          - "Drove architectural improvements to support platform growth
+            and performance."
+          - "Provided mentorship, technical leadership, and code reviews
+            for engineering teams."
+
+      - company: "SendAm"
+        position: "Lead Engineer (Contract)"
+        start_date: 2026-05
+        end_date: 2026-07
+        location: "Accra, Ghana (Remote)"
+        highlights:
+          - "Led end-to-end technical delivery of a multi-service mobility
+            platform spanning ride-hailing, package delivery, and food delivery."
+          - "Designed and implemented architecture across customer, rider,
+            merchant, admin, and backend systems using React Native, Next.js,
+            NestJS, TypeScript, PostgreSQL, and real-time event systems."
+          - "Used Prisma ORM with PostgreSQL for database schema design,
+            relational data modeling, migrations, and backend data access."
+          - "Built the Next.js administration interface using shadcn/ui,
+            Tailwind CSS, and reusable React components for operational
+            dashboards and management workflows."
+          - "Architected real-time tracking and KYC workflows, developed
+            operational tooling, established role-based administration,
+            and integrated payment systems."
+          - "Designed shared dispatch, pricing, matching, tracking, payment,
+            and notification infrastructure across service types."
+          - "Executed MVP delivery, planned roadmap, and coordinated
+            engineering efforts."
+
+      - company: "PrimeStrategy Ghana Ltd"
+        position: "Lead Full-Stack Engineer (Contract)"
+        start_date: 2025-08
+        end_date: 2025-12
+        location: "Accra, Ghana (Hybrid)"
+        highlights:
+          - "Led a four-person engineering team to architect and launch a
+            multi-platform booking platform across web, Android, and iOS."
+          - "Delivered the MVP within 3.5 months from project initiation."
+          - "Built and released React Native applications with biometric
+            authentication and full app-store deployment workflows."
+          - "Designed secure backend systems with RBAC and automated KYC
+            verification, reducing manual onboarding effort by 90%."
+          - "Implemented Docker-based deployments and CI/CD pipelines
+            for reliable releases."
+
+      - company: "Moonsquare Ltd"
+        position: "Software Developer (Full-time)"
+        start_date: "2023-12"
+        end_date: "2025-12"
+        location: "Accra, Ghana (Remote)"
+        highlights:
+          - "Built production-grade applications using Next.js and React Native
+            with over 90% shared code between platforms."
+          - "Established reusable component systems and clean architecture
+            patterns that accelerated feature delivery."
+          - "Optimized rendering and bundle sizes to improve performance
+            on lower-end mobile devices."
+
+      - company: "DDamoah Studios"
+        position: "Senior Frontend Engineer (Contract)"
+        start_date: 2025-01
+        end_date: 2025-06
+        location: "USA (Remote)"
+        highlights:
+          - "Contributed to a Silver W³ Award-winning interactive web experience
+            using React and Three.js."
+          - "Authored and published the react-apple-tv-card open-source
+            package, maintaining smooth 60 FPS interactions across devices."
+
+      - company: "Tagg"
+        position: "Frontend Developer - Full-time"
+        start_date: "2023-12"
+        end_date: "2024-12"
+        location: "USA (Remote)"
+        highlights:
+          - "Integrated Ably-powered real-time messaging and notification
+            systems with sub-100ms latency."
+          - "Resolved complex React Native build issues and integrated
+            native iOS and Android SDK functionality."
+
+      - company: "Accolm"
+        position: "Full-Stack Developer"
+        start_date: "2021-03"
+        end_date: "2024-02"
+        location: "Accra, Ghana (Remote)"
+        highlights:
+          - "Maintained enterprise backend systems with Java Spring Boot,
+            executing Oracle-to-PostgreSQL migration initiatives to
+            enhance data accessibility."
+          - "Optimized SQL queries and Vue.js interfaces, reducing report
+            generation times by 40% to improve user experience."
+
+    skills:
+      - label: "Languages"
+        details: "TypeScript, JavaScript, Swift, Java (Spring Boot), SQL, HTML5, CSS3"
+
+      - label: "Frontend & Mobile"
+        details: "React.js, Next.js, React Native (CLI/Expo), SwiftUI, AVFoundation, StoreKit 2, Vue.js,
+          Tailwind CSS, shadcn/ui (extensive production experience),
+          Vite, Three.js, Zustand"
+
+      - label: "Backend"
+        details: "Node.js, NestJS, Express.js, Microservices, REST APIs,
+          GraphQL APIs, Webhooks"
+
+      - label: "Databases & ORM"
+        details: "PostgreSQL, Prisma ORM, MongoDB, MySQL, Oracle, Redis"
+
+      - label: "Cloud, DevOps & Tools"
+        details: "Docker, CI/CD, GitHub Actions, Cloudflare, Coolify,
+          Firebase, Supabase, Ably, Git"
+
+    projects:
+      - name: "[ClipSkiff](https://clipskiff.netlify.app/) · [App Store](https://apps.apple.com/app/clipskiff-video-compressor/id6847139789)"
+        date: 2026-12
+        highlights:
+          - "Built and released a native video compressor for iPhone and iPad in nine languages using Swift and SwiftUI."
+          - "Used AVFoundation to compress videos on device to a user-selected size limit, checking file size and track durations before returning a copy and preserving the original."
+          - "Implemented StoreKit 2 purchases, saved size limits and batch processing for up to ten videos."
+
+      - name: "Workspace Core API · [GitHub](https://github.com/blak-code-tech/workspace-core-api)"
+        date: "Open source"
+        highlights:
+          - "Published a multi-tenant SaaS starter built with NestJS, TypeScript, Prisma and PostgreSQL."
+          - "Implemented authentication, rotating refresh tokens and separate roles for teams and projects."
+          - "Wrote end-to-end tests for tenant isolation and access revocation, documented the API in Swagger and provided a Docker Compose setup for PostgreSQL."
+
+      - name: "Adventist Hymnal App"
+        location: "Accra, Ghana"
+        start_date: 2022-08
+        end_date: "present"
+        highlights:
+          - "Built and deployed a multilingual mobile application with
+            40,000+ installs and a 4.6 Google Play rating."
+          - "Implemented offline-first architecture, local media caching,
+            and multilingual content support for low-connectivity
+            environments."
+          - "Developed a cross-platform desktop application using Electron,
+            React, TypeScript, and Vite, leveraging Vite for frontend
+            development and optimized application builds."
+
+    open_source_contributions:
+      - name: "Open Source Contributor — [Dreamshift](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+is%3Amerged+author%3Ablak-code-tech) (Volunteer)"
+        start_date: 2026-12
+        end_date: present
+        highlights:
+          - "Authored {{count}} merged pull requests. Added regression tests and fixed a race that let Undo delete a chat after a reply arrived. Kept replies visible during search, protected edits across devices and blocked stale instructions to AI agents."
+          - "Received [co-author credit](https://github.com/dreamshiftdev/dreamshift/commit/bf4926d2580624ba9d46719db5ed3b60db9acfd0) for a separate merged fix that preserves to-do titles if a save fails on web, iOS or Android. Used Codex to help reproduce bugs, implement fixes and write tests in TypeScript, Kotlin and Swift."
+
+    education:
+      - institution: "Valley View University"
+        area: "Information Technology"
+        degree: "BSc"
+        start_date: "2018"
+        end_date: "2022-08"
+        location: "Oyibi, Greater Accra"
+        highlights:
+          - "GPA: Second Class Upper"
+
+design:
+  theme: engineeringresumes
+
+settings:
+  current_date: "{{date}}"

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Github, GitMerge } from "lucide-react"
+import dreamshiftMerges from "../dreamshift.json"
 
 const createdProjects = [
   {
@@ -22,11 +23,9 @@ const contributedProjects = [
     since: "December 2026",
     summary: "Dreamshift runs AI agents in the background. I fix bugs that can erase work when two updates arrive out of order. I use Codex to help reproduce the bugs, implement fixes and write regression tests.",
     technologies: ["TypeScript", "Kotlin", "Swift", "React"],
+    mergeCount: dreamshiftMerges.length,
     contributions: [
-      { number: 8984, title: "Stopped Undo from deleting a chat after a reply arrived" },
-      { number: 8950, title: "Kept new replies visible during search on iOS and Android" },
-      { number: 8918, title: "Prevented agents from receiving outdated instructions" },
-      { number: 8905, title: "Stopped Android saves from overwriting edits made on another device" },
+      ...dreamshiftMerges.slice(0, 4),
       { number: 8549, title: "Preserved to-do titles when saving failed", coauthor: true },
     ],
   },
@@ -49,7 +48,7 @@ function Repository({ project }) {
       </ul>
       {contributions && (
         <div className="contribution">
-          <h6><GitMerge size={18} aria-hidden="true" />Four merged pull requests and one co-authored fix</h6>
+          <h6><GitMerge size={18} aria-hidden="true" />{project.mergeCount} merged pull requests and one co-authored fix</h6>
           <ul>
             {contributions.map(({ number, title, coauthor }) => (
               <li key={number}>
@@ -62,7 +61,7 @@ function Repository({ project }) {
             ))}
           </ul>
           <a href={`${url}/pulls?q=is%3Apr+author%3Ablak-code-tech`} target="_blank" rel="noreferrer">
-            View my pull requests <ArrowUpRight size={16} aria-hidden="true" />
+            View all my pull requests <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}
